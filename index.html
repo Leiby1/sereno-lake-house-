@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+<meta name="site-version" content="20261214a" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-<link rel="icon" href="favicon.ico" sizes="any" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261214a" />
+<link rel="icon" href="favicon.ico?v=20261214a" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261214a" />
 <meta name="theme-color" content="#06403b" />
 <link rel="canonical" href="https://leiby1.github.io/sereno-lake-house-/" />
 <meta property="og:type" content="website" />
@@ -129,7 +131,7 @@
   @media (max-width:720px){.amen ul{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:440px){.amen ul{grid-template-columns:1fr}}
   .amen li{font-size:15px;padding-left:20px;position:relative}
-  .amen li::before{content:"✓";position:absolute;left:0;color:var(--brass);font-weight:600}
+  .amen li::before{content:"";position:absolute;left:4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--brass)}
   .amen li span{color:#b3d3cf;font-size:13.5px}
 
   .booking{margin-top:34px;background:var(--deep);color:#e9f8f6;text-align:center;padding:30px 18px 34px}
@@ -178,6 +180,7 @@
   @media (max-width:560px){.cue{display:none}}
   .facts{border-top:2px solid var(--brass)}
   .fact b{font-variant-numeric:tabular-nums}
+  .fact span s{opacity:.75}
   @media (min-width:561px){.fact + .fact{border-left:1px solid rgba(233,248,246,.2);padding-left:26px}}
   @media (min-width:1121px){.facts .wrap{max-width:1240px;flex-wrap:nowrap}.fact{white-space:nowrap}}
   @media (min-width:561px) and (max-width:1120px){.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 0}.fact + .fact{border-left:0;padding-left:0}.fact{text-align:center}}
@@ -387,7 +390,7 @@
 <nav class="topbar" id="topbar" aria-label="Quick booking"><span>Sereno Lake House</span><a href="tel:+18455378956">Call to book</a></nav>
 
 <header class="hero">
-  <img class="bg" decoding="async" src="hero-front.jpg" alt="Front of Sereno Lake House, a two-story vacation home with driveway and front chairs" fetchpriority="high" />
+  <img class="bg" decoding="async" src="hero-front.jpg?v=20261214a" alt="Front of Sereno Lake House, a two-story vacation home with driveway and front chairs" fetchpriority="high" />
   <div class="hero-inner">
     <h1>Sereno Lake House</h1>
     <p class="tagline">A spacious, fully equipped family retreat — prepared for every stay.</p>
@@ -402,7 +405,7 @@
     <div class="fact"><b>Sleeps 6+</b><span>Expandable</span></div>
     <div class="fact"><b>Office</b><span>+ Playroom</span></div>
     <div class="fact"><b>5 min</b><span>Walk to shul &amp; mikvah</span></div>
-    <div class="fact"><b>$149</b><span>Per night</span></div>
+    <div class="fact"><b class="nocount">$149</b><span><s>$179</s> &middot; Per night</span></div>
   </div>
 </div>
 
@@ -427,12 +430,12 @@
     <h2>Rooms &amp; spaces</h2>
     <div class="rooms">
       <article class="room">
-        <div class="ph" data-cap="Master bedroom"><img src="master-bedroom.jpg" alt="Master bedroom with oversized bed, accent wall and reading lights" loading="lazy" /></div>
+        <div class="ph" data-cap="Master bedroom"><img src="master-bedroom.jpg?v=20261214a" alt="Master bedroom with oversized bed and accent wall" loading="lazy" /></div>
         <div class="body"><h3>Master bedroom</h3>
-        <p>The <strong>most comfortable bed in the world</strong> — an exceptional 113&Prime; bed, complemented by reading lights and bedside tables.</p></div>
+        <p>A <strong>very comfortable</strong> 113&Prime; bed.</p></div>
       </article>
       <article class="room">
-        <div class="ph ratio1610" data-cap="Children&rsquo;s room with bunk bed"><img src="childrens-room.jpg" alt="Children's bedroom with pink bunk bed, slide and storage drawers" loading="lazy" /></div>
+        <div class="ph ratio1610" data-cap="Children&rsquo;s room with bunk bed"><img src="childrens-room.jpg?v=20261214a" alt="Children's bedroom with pink bunk bed, slide and storage drawers" loading="lazy" /></div>
         <div class="body"><h3>Children&rsquo;s room</h3>
         <p>A delightful <strong>bunk bed with slide</strong> and built-in storage drawers.</p></div>
       </article>
@@ -441,30 +444,30 @@
           <span class="big">Photo coming soon</span><span class="small">Guest room</span>
         </div>
         <div class="body"><h3>Guest room</h3>
-        <p>Two <strong>39&Prime; twin beds</strong> — plus extra mattresses and a playpen/crib available.</p></div>
+        <p>Two <strong>39&Prime; twin beds</strong> — plus an extra toddler mattress and a playpen available.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Kitchen &amp; dining" data-names="Kitchen|Dining area"><img src="kitchen.jpg" alt="Kitchen" loading="lazy" /><img src="dining.jpg" alt="Dining area" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Kitchen &amp; dining" data-names="Kitchen|Dining area"><img src="kitchen.jpg?v=20261214a" alt="Kitchen" loading="lazy" /><img src="dining.jpg?v=20261214a" alt="Dining area" loading="lazy" /></div>
         <div class="body"><h3>Kitchen &amp; dining</h3>
         <p>A fully equipped kitchen with granite island, stainless-steel appliances, and a complete range of <strong>large and small appliances</strong> — with a round dining table beside sliding doors opening to the backyard.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Living spaces" data-names="Living room|Kids&rsquo; living room"><img src="living-room.jpg" alt="Living room" loading="lazy" /><img src="kids-living-room.jpg" alt="Kids&rsquo; living room" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Living spaces" data-names="Living room|Kids&rsquo; living room"><img src="living-room-v2.jpg?v=20261214a" alt="Living room" loading="lazy" /><img src="kids-living-room.jpg?v=20261214a" alt="Kids&rsquo; living room" loading="lazy" /></div>
         <div class="body"><h3>Living spaces</h3>
         <p>An inviting living room with two sofas, plus a separate kids&rsquo; living and play room with its own sofa and bookshelf — space for everyone to relax and gather.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Office &amp; playroom" data-names="Office|Children&rsquo;s playroom"><img src="office.jpg" alt="Office" loading="lazy" /><img src="playroom.jpg" alt="Children&rsquo;s playroom" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Office &amp; playroom" data-names="Office|Children&rsquo;s playroom"><img src="office.jpg?v=20261214a" alt="Office" loading="lazy" /><img src="playroom.jpg?v=20261214a" alt="Children&rsquo;s playroom" loading="lazy" /></div>
         <div class="body"><h3>Office &amp; playroom</h3>
         <p>A quiet, dedicated office with desk and chair, supported by WiFi throughout the home — plus a children&rsquo;s playroom with play mat and children&rsquo;s table and chairs, indoor entertainment in any weather.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Backyard" data-names="Backyard with in-ground trampoline|Backyard and lake view"><img src="backyard-trampoline.jpg" alt="Backyard with in-ground trampoline" loading="lazy" /><img src="lake-view.jpg" alt="Backyard and lake view" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Backyard" data-names="Backyard with in-ground trampoline|Backyard and lake view"><img src="backyard-trampoline.jpg?v=20261214a" alt="Backyard with in-ground trampoline" loading="lazy" /><img src="lake-view.jpg?v=20261214a" alt="Backyard and lake view" loading="lazy" /></div>
         <div class="body"><h3>Backyard</h3>
         <p>Outdoor tables and chairs, a grill, a <strong>giant in-ground trampoline</strong>, children&rsquo;s outdoor play, and tranquil water views.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Community pool &amp; park" data-names="Community pool|Community park"><img src="community-pool.jpg" alt="Community pool" loading="lazy" /><img src="community-park.jpg" alt="Community park" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Community pool &amp; park" data-names="Community pool|Community park"><img src="community-pool.jpg?v=20261214a" alt="Community pool" loading="lazy" /><img src="community-park.jpg?v=20261214a" alt="Community park" loading="lazy" /></div>
         <div class="body"><h3>Community pool, park &amp; more</h3>
         <p>A resort-style pool, playground and open green space — plus a very nice trail through Sereno for walking and biking.</p></div>
       </article>
@@ -477,10 +480,9 @@
         <li>Fully equipped kitchen <span>granite island &amp; stainless appliances</span></li>
         <li>Large &amp; small appliances</li>
         <li>Extra mattresses <span>provided — guests may also bring their own</span></li>
-        <li>Playpen / crib</li>
-        <li>Shabbos candles</li>
-        <li>Shabbos table setup</li>
-        <li>Havdalah set</li>
+        <li>Playpen</li>
+        <li>Shabbos candles, table setup &amp; Havdalah set</li>
+        <li>Eruv</li>
         <li>Tesla EV charger</li>
         <li>2-car driveway parking</li>
         <li>In-ground trampoline</li>
@@ -489,8 +491,11 @@
         <li>Scenic trail <span>for walking &amp; biking</span></li>
         <li>Office <span>desk &amp; chair</span></li>
         <li>Children&rsquo;s playroom</li>
-        <li>113&Prime; master bed <span>the most comfortable bed in the world</span></li>
-        <li>3 bathrooms <span>2 with showers, 1 with a tub</span></li>
+        <li>3 bathrooms <span>1 shower, 2 tubs</span></li>
+        <li>Adult bikes</li>
+        <li>Linens, towels &amp; blankets</li>
+        <li>Closets &amp; shelves</li>
+        <li>Coffee &amp; percolator</li>
       </ul>
     </div>
   </div>
@@ -503,22 +508,38 @@
   </div>
   <div class="terms" aria-label="Booking terms">
     <span><b>3-night</b> minimum stay</span>
-    <span><b>$100</b> cleaning fee</span>
+    <span><b>$99</b> cleaning fee</span>
     <span>Check-in <b>3:00 PM</b></span>
     <span>Check-out <b>11:00 AM</b></span>
   </div>
   <a class="call" href="tel:+18455378956">Call to book: 845-537-8956</a>
-  <p class="note"><a href="brochure.pdf" style="color:#9fe6dd">Download the brochure (PDF)</a></p>
+  <p class="note"><a href="brochure.pdf?v=20261214a" style="color:#9fe6dd">Download the brochure (PDF)</a></p>
 </section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button id="lbClose" aria-label="Close">&times;</button>
   <button class="navbtn prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
-  <img id="lbImg" src="hero-front.jpg" alt="" />
+  <img id="lbImg" src="hero-front.jpg?v=20261214a" alt="" />
   <p class="cap" id="lbCap"></p>
   <button class="navbtn next" id="lbNext" aria-label="Next photo">&#8250;</button>
 </div>
 
+<script>
+(function(){
+  /* Returning visitors: if a newer version of the page is live, load it once. */
+  try{
+    var cur=document.querySelector('meta[name="site-version"]').content;
+    if(location.protocol.indexOf("http")!==0||!window.fetch)return;
+    fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+      var m=t.match(/name="site-version" content="([^"]+)"/);
+      if(m&&m[1]!==cur&&sessionStorage.getItem("sv")!==m[1]){
+        sessionStorage.setItem("sv",m[1]);
+        location.replace(location.pathname+"?v="+m[1]);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 <script>
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -753,7 +774,7 @@
   function run(el){var m=el.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m)return;var n=+m[2],s=performance.now();
     (function f(now){var p=Math.min((now-s)/1100,1);el.textContent=m[1]+Math.round(n*(1-Math.pow(1-p,3)))+m[3];if(p<1)requestAnimationFrame(f);})(s);}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target);}});},{threshold:.6});
-  document.querySelectorAll(".fact b").forEach(function(el){io.observe(el);});
+  document.querySelectorAll(".fact b:not(.nocount)").forEach(function(el){io.observe(el);});
 })();
 </script>
 <script>
