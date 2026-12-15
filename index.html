@@ -111,7 +111,7 @@
   .room .ph.square.ratio98{aspect-ratio:9/8}
   .room .ph.square.ratio-kd{aspect-ratio:1600/2075}
   .room .ph.ratio1610{aspect-ratio:16/10}
-  .room .ph.duo{aspect-ratio:1/1;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--line)}
+  .room .ph.duo{aspect-ratio:1/1;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--line)}
   .room .ph.duo img{width:100%;height:100%;object-fit:cover}
   .room .ph.duo img.park{object-position:50% 38%}
   .room .body{padding:11px 14px 13px}
@@ -140,7 +140,7 @@
   .booking p{color:#c4e0dc;margin:10px auto 0;max-width:560px}
   .price{margin-top:16px}
   .price .was{font-size:19px;color:#b3d3cf;text-decoration:line-through;margin-right:10px}
-  .price .now{font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;font-weight:700;color:#fff;line-height:1}
+  .price .now{font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;font-weight:700;color:#ff3fa4;line-height:1}
   .price .per{font-size:16px;color:#9fe6dd}
   .booking .call{
     display:inline-block;margin-top:16px;background:#40E0D0;color:#04292c;text-decoration:none;
@@ -180,6 +180,7 @@
   @media (max-width:560px){.cue{display:none}}
   .facts{border-top:2px solid var(--brass)}
   .fact b{font-variant-numeric:tabular-nums}
+  .fact b.pinkprice{color:#ff3fa4}
   .fact span s{opacity:.75}
   @media (min-width:561px){.fact + .fact{border-left:1px solid rgba(233,248,246,.2);padding-left:26px}}
   @media (min-width:1121px){.facts .wrap{max-width:1240px;flex-wrap:nowrap}.fact{white-space:nowrap}}
@@ -341,7 +342,7 @@
     .pcap > *,.ghost{opacity:1;transform:none}
   }
   /* ---- Two-photo scenes ---- */
-  .psplit{position:absolute;inset:0;display:grid;gap:3px;background:#021d1b}
+  .psplit{position:absolute;inset:0;display:grid;gap:0;background:#021d1b}
   .pn.v .psplit{grid-template-rows:1fr 1fr}
   .pn.h .psplit{grid-template-columns:1fr 1fr}
   .pane{position:relative;overflow:hidden}
@@ -359,7 +360,7 @@
   .pn.stk .pmedia{position:relative;inset:auto;overflow:hidden;aspect-ratio:var(--r,1.4);transform:none!important}
   .pn.stk .pmedia > img{width:100%;height:100%;object-fit:cover;display:block}
   .pn.stk.duo .pmedia{aspect-ratio:auto}
-  .pn.stk .psplit{position:relative;inset:auto;display:flex;gap:2px}
+  .pn.stk .psplit{position:relative;inset:auto;display:flex;gap:0}
   .pn.stk.v .psplit{flex-direction:column}
   .pn.stk.h .psplit{flex-direction:row}
   .pn.stk.v .pane{width:100%;aspect-ratio:var(--ar,1.5)}
@@ -383,6 +384,25 @@
   .pn .pin::before{background:
     linear-gradient(180deg,rgba(2,29,27,.25) 0%,rgba(2,29,27,0) 26%,rgba(2,29,27,.45) 56%,rgba(2,29,27,.9)),
     linear-gradient(90deg,rgba(2,29,27,.4),rgba(2,29,27,0) 60%)}
+
+  /* ---- Message bubble ---- */
+  .msgfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:48;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:#40E0D0;color:#04292c;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(4,41,44,.35);font:inherit}
+  .msgfab:focus-visible,.msgbox button:focus-visible{outline:3px solid #ff3fa4;outline-offset:2px}
+  .msgfab svg{width:28px;height:28px}
+  .msgbox{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:48;width:min(340px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(4,41,44,.3);overflow:hidden;display:none}
+  .msgbox.open{display:block}
+  .msgbox header{background:var(--deep);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+  .msgbox header b{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600}
+  .msgbox header button{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:0 2px}
+  .msgbox .mb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+  .msgbox label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  .msgbox input,.msgbox textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;box-sizing:border-box}
+  .msgbox textarea{min-height:90px;resize:vertical}
+  .msgbox .send{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .msgbox .send:disabled{opacity:.6}
+  .msgbox .note{font-size:13px;color:var(--muted);min-height:1em;margin:0}
+  .msgbox .note.err{color:#d6336c}
+  @media print{.msgfab,.msgbox{display:none!important}}
 </style>
 </head>
 <body>
@@ -405,7 +425,7 @@
     <div class="fact"><b>Sleeps 6+</b><span>Expandable</span></div>
     <div class="fact"><b>Office</b><span>+ Playroom</span></div>
     <div class="fact"><b>5 min</b><span>Walk to shul &amp; mikvah</span></div>
-    <div class="fact"><b class="nocount">$149</b><span><s>$179</s> &middot; Per night</span></div>
+    <div class="fact"><b class="nocount pinkprice">$149</b><span><s>$179</s> &middot; Per night</span></div>
   </div>
 </div>
 
@@ -419,7 +439,7 @@
       <h3>Location</h3>
       <div class="loc"><b>5-minute walk</b> <span>to shul and mikvah</span></div>
       <div class="loc"><b>10-minute walk</b> <span>to community center, pool, park &amp; scenic trail</span></div>
-      <div class="loc"><b>5-minute drive</b> <span>to a kosher grocery, shopping &amp; Walmart</span></div>
+      <div class="loc"><b>5-minute drive</b> <span>to a kosher grocery, shopping, Walmart &amp; health center</span></div>
     </div>
 
   </div>
@@ -435,21 +455,21 @@
         <p>A <strong>very comfortable</strong> 113&Prime; bed.</p></div>
       </article>
       <article class="room">
-        <div class="ph ratio1610" data-cap="Children&rsquo;s room with bunk bed"><img src="childrens-room.jpg?v=20261214a" alt="Children's bedroom with pink bunk bed, slide and storage drawers" loading="lazy" /></div>
+        <div class="ph ratio1610" data-cap="Children&rsquo;s room with bunk bed"><img src="childrens-room.jpg?v=20261214a" alt="Children's bedroom with pink bunk bed and slide" loading="lazy" /></div>
         <div class="body"><h3>Children&rsquo;s room</h3>
-        <p>A delightful <strong>bunk bed with slide</strong> and built-in storage drawers.</p></div>
+        <p>A delightful <strong>bunk bed with slide</strong>.</p></div>
       </article>
       <article class="room">
         <div class="ph-placeholder" role="img" aria-label="Photo of the guest room coming soon">
           <span class="big">Photo coming soon</span><span class="small">Guest room</span>
         </div>
         <div class="body"><h3>Guest room</h3>
-        <p>Two <strong>39&Prime; twin beds</strong> — plus an extra toddler mattress and a playpen available.</p></div>
+        <p>Two <strong>39&Prime; twin beds</strong> — plus two extra toddler mattresses and a playpen available.</p></div>
       </article>
       <article class="room">
         <div class="ph duo" data-cap="Kitchen &amp; dining" data-names="Kitchen|Dining area"><img src="kitchen.jpg?v=20261214a" alt="Kitchen" loading="lazy" /><img src="dining.jpg?v=20261214a" alt="Dining area" loading="lazy" /></div>
         <div class="body"><h3>Kitchen &amp; dining</h3>
-        <p>A fully equipped kitchen with granite island, stainless-steel appliances, and a complete range of <strong>large and small appliances</strong> — with a round dining table beside sliding doors opening to the backyard.</p></div>
+        <p>A fully equipped kitchen with granite island, stainless-steel appliances, and a complete range of <strong>large and small appliances</strong> — with a round dining table beside sliding doors opening to the backyard. <strong>Extra table leaves</strong> are available to seat larger groups.</p></div>
       </article>
       <article class="room">
         <div class="ph duo" data-cap="Living spaces" data-names="Living room|Kids&rsquo; living room"><img src="living-room-v2.jpg?v=20261214a" alt="Living room" loading="lazy" /><img src="kids-living-room.jpg?v=20261214a" alt="Kids&rsquo; living room" loading="lazy" /></div>
@@ -457,12 +477,12 @@
         <p>An inviting living room with two sofas, plus a separate kids&rsquo; living and play room with its own sofa and bookshelf — space for everyone to relax and gather.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Office &amp; playroom" data-names="Office|Children&rsquo;s playroom"><img src="office.jpg?v=20261214a" alt="Office" loading="lazy" /><img src="playroom.jpg?v=20261214a" alt="Children&rsquo;s playroom" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Office &amp; playroom" data-names="Children&rsquo;s playroom|Office"><img src="playroom.jpg?v=20261214a" alt="Children&rsquo;s playroom" loading="lazy" /><img src="office.jpg?v=20261214a" alt="Office" loading="lazy" /></div>
         <div class="body"><h3>Office &amp; playroom</h3>
         <p>A quiet, dedicated office with desk and chair, supported by WiFi throughout the home — plus a children&rsquo;s playroom with play mat and children&rsquo;s table and chairs, indoor entertainment in any weather.</p></div>
       </article>
       <article class="room">
-        <div class="ph duo" data-cap="Backyard" data-names="Backyard with in-ground trampoline|Backyard and lake view"><img src="backyard-trampoline.jpg?v=20261214a" alt="Backyard with in-ground trampoline" loading="lazy" /><img src="lake-view.jpg?v=20261214a" alt="Backyard and lake view" loading="lazy" /></div>
+        <div class="ph duo" data-cap="Backyard" data-names="Backyard and lake view|Backyard with in-ground trampoline"><img src="lake-view.jpg?v=20261214a" alt="Backyard and lake view" loading="lazy" /><img src="backyard-trampoline.jpg?v=20261214a" alt="Backyard with in-ground trampoline" loading="lazy" /></div>
         <div class="body"><h3>Backyard</h3>
         <p>Outdoor tables and chairs, a grill, a <strong>giant in-ground trampoline</strong>, children&rsquo;s outdoor play, and tranquil water views.</p></div>
       </article>
@@ -504,7 +524,7 @@
 <section class="booking">
   <h2>Reserve your stay</h2>
   <div class="price">
-    <span class="was">$179</span><span class="now">$149</span> <span class="per">/ night</span><span class="save">Save $30</span>
+    <span class="was">$179</span><span class="now">$149</span> <span class="per">/ night</span>
   </div>
   <div class="terms" aria-label="Booking terms">
     <span><b>3-night</b> minimum stay</span>
@@ -891,6 +911,49 @@
   },{passive:true});
   measure();panels.forEach(function(p){p.e=p.te;p.l=p.tl;});
   layout();
+})();
+</script>
+
+<button class="msgfab" id="msgFab" type="button" aria-label="Send us a message" aria-expanded="false" aria-controls="msgBox">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+</button>
+<div class="msgbox" id="msgBox" role="dialog" aria-label="Send a message">
+  <header><b>Send a message</b><button type="button" id="msgClose" aria-label="Close">&times;</button></header>
+  <div class="mb">
+    <label>Your phone number<input id="msgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567" /></label>
+    <label>Message<textarea id="msgText" placeholder="Dates you&rsquo;re interested in, questions&hellip;"></textarea></label>
+    <button class="send" id="msgSend" type="button">Send</button>
+    <p class="note" id="msgNote" role="status"></p>
+  </div>
+</div>
+<script>
+(function(){
+  var TO="+18455378956";
+  var ENDPOINT=""; // optional: URL of a service that texts the message to TO
+  var fab=document.getElementById("msgFab"),box=document.getElementById("msgBox"),
+      ph=document.getElementById("msgPhone"),tx=document.getElementById("msgText"),
+      note=document.getElementById("msgNote"),btn=document.getElementById("msgSend");
+  function setOpen(o){box.classList.toggle("open",o);fab.setAttribute("aria-expanded",o);if(o)ph.focus();}
+  fab.addEventListener("click",function(){setOpen(!box.classList.contains("open"));});
+  document.getElementById("msgClose").addEventListener("click",function(){setOpen(false);fab.focus();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open")){setOpen(false);fab.focus();}});
+  function msg(t,err){note.textContent=t;note.className="note"+(err?" err":"");}
+  btn.addEventListener("click",function(){
+    var phone=ph.value.trim(),text=tx.value.trim();
+    if(phone.replace(/\D/g,"").length<10){msg("Please enter your phone number.",true);ph.focus();return;}
+    if(!text){msg("Please write a message.",true);tx.focus();return;}
+    var full="Sereno Lake House inquiry from "+phone+": "+text;
+    if(ENDPOINT){
+      btn.disabled=true;msg("Sending\u2026");
+      fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to:TO,phone:phone,message:text})})
+        .then(function(r){if(!r.ok)throw 0;msg("Sent \u2014 we\u2019ll text you back soon.");tx.value="";})
+        .catch(function(){msg("Couldn\u2019t send. Please call 845-537-8956.",true);})
+        .then(function(){btn.disabled=false;});
+    }else{
+      msg("Opening your messages \u2014 tap Send there.");
+      window.location.href="sms:"+TO+"?&body="+encodeURIComponent(full);
+    }
+  });
 })();
 </script>
 </body>
