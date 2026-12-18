@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
-<meta name="site-version" content="20261218a" />
+<meta name="site-version" content="20261218b" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261214a" />
@@ -125,6 +125,7 @@
   .room .ph.square.ratio98{aspect-ratio:9/8}
   .room .ph.square.ratio-kd{aspect-ratio:1600/2075}
   .room .ph.ratio1610{aspect-ratio:16/10}
+  .room .ph.ratio43{aspect-ratio:4/3}
   .room .ph.duo{aspect-ratio:1/1;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--line)}
   .room .ph.duo img{width:100%;height:100%;object-fit:cover}
   .room .ph.duo img.park{object-position:50% 38%}
@@ -153,8 +154,9 @@
   .booking h2::after{margin-left:auto;margin-right:auto}
   .booking p{color:#c4e0dc;margin:10px auto 0;max-width:560px}
   .price{margin-top:16px}
-  .price .was{font-size:19px;color:#b3d3cf;text-decoration:line-through;margin-right:10px}
-  .price .now{font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;font-weight:700;color:#ff3fa4;line-height:1}
+  .price .was{font-family:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:lining-nums;font-size:52px;font-weight:600;line-height:1;color:#b3d3cf;text-decoration:line-through;text-decoration-thickness:3px;margin-right:4px}
+  .price .now{font-family:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:lining-nums;font-size:52px;font-weight:600;color:#ff3fa4;line-height:1}
+  @media (max-width:430px){.price .was,.price .now{font-size:42px}.price .nowlbl{font-size:34px}}
   .price .per{font-size:16px;color:#9fe6dd}
   .booking .call{
     display:inline-block;margin-top:16px;background:#40E0D0;color:#04292c;text-decoration:none;
@@ -194,7 +196,8 @@
   @media (max-width:560px){.cue{display:none}}
   .facts{border-top:2px solid var(--brass)}
   .fact b{font-variant-numeric:tabular-nums}
-  .fact b.pinkprice{color:#ff3fa4}
+  .fact b.pinkprice{color:#ff3fa4;font-family:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:600;font-variant-numeric:lining-nums}
+  .fact s.w{font-family:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:21px;font-weight:600;letter-spacing:0;text-transform:none;color:#9fe6dd;font-variant-numeric:lining-nums}
   .fact span s{opacity:.75}
   @media (min-width:561px){.fact + .fact{border-left:1px solid rgba(233,248,246,.2);padding-left:26px}}
   @media (min-width:1121px){.facts .wrap{max-width:1240px;flex-wrap:nowrap}.fact{white-space:nowrap}}
@@ -434,9 +437,9 @@
   .promo-x:focus-visible,.promo .pcta:focus-visible,.promo .pskip:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
   .promo .pbadge{display:inline-block;background:#ff3fa4;color:#fff;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px;animation:ppulse 1.8s ease-in-out infinite}
   .promo .pname{margin:14px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;color:#bff5ee}
-  .promo .pwas{margin-top:10px;font-size:20px;color:#a9d3ce;text-decoration:line-through}
+  .promo .pwas{margin-top:10px;font-family:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:lining-nums;font-size:88px;font-weight:600;line-height:.95;color:#a9d3ce;text-decoration:line-through;text-decoration-thickness:4px}
   .promo .pnow{font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:700;letter-spacing:.14em;line-height:1;margin-top:2px}
-  .promo .pamt{font-family:"Cormorant Garamond",Georgia,serif;font-size:104px;font-weight:700;line-height:.95;color:#ff3fa4;text-shadow:0 0 28px rgba(255,63,164,.55),0 4px 0 rgba(0,0,0,.18)}
+  .promo .pamt{font-family:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:lining-nums;font-size:88px;font-weight:600;line-height:.95;color:#ff3fa4;text-shadow:0 0 28px rgba(255,63,164,.55),0 4px 0 rgba(0,0,0,.18)}
   .promo .pper{font-size:17px;color:#bff5ee;margin-top:2px}
   .promo .ptxt{margin:14px auto 0;max-width:310px;font-size:15.5px;line-height:1.5;color:#e1f6f3}
   .promo .pchips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
@@ -453,7 +456,7 @@
   @keyframes pshine{0%{left:-60%}55%,100%{left:130%}}
   @keyframes ptw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.2)}}
   @media (prefers-reduced-motion:reduce){.promo,.promo .pbadge,.promo .pcta::after,.promo .sp,.promo-ov.open{animation:none!important}.promo .sp{opacity:.6}}
-  @media (max-height:640px){.promo .pamt{font-size:78px}.promo .ptxt{display:none}}
+  @media (max-height:640px){.promo .pamt,.promo .pwas{font-size:60px}.promo .ptxt{display:none}}
 
   /* ---- Message bubble ---- */
   .msgfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:48;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:#40E0D0;color:#04292c;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(4,41,44,.35);font:inherit}
@@ -489,7 +492,7 @@
 <nav class="topbar" id="topbar" aria-label="Quick booking"><span>Sereno Lake House</span><a href="tel:+18455378956">Call to book</a></nav>
 
 <header class="hero">
-  <img class="bg" decoding="async" src="hero-front.jpg?v=20261214a" alt="Front of Sereno Lake House, a two-story vacation home with driveway and front chairs" fetchpriority="high" />
+  <img class="bg" decoding="async" src="hero-front.jpg?v=20261218b" alt="Front of Sereno Lake House, a two-story vacation home with driveway and front chairs" fetchpriority="high" />
   <div class="hero-inner">
     <h1>Sereno Lake House</h1>
     <p class="tagline">A spacious, fully equipped family retreat — prepared for every stay.</p>
@@ -504,7 +507,7 @@
     <div class="fact"><b>Sleeps 6+</b><span>Expandable</span></div>
     <div class="fact"><b>Office</b><span>+ Playroom</span></div>
     <div class="fact"><b>5 min</b><span>Walk to shul &amp; mikvah</span></div>
-    <div class="fact"><b class="nocount pinkprice"><small class="nowtag">NOW</small>$149</b><span><s>$179</s> &middot; Per night</span></div>
+    <div class="fact"><b class="nocount pinkprice"><small class="nowtag">NOW</small>$149</b><span><s class="w">$179</s> &middot; Per night</span></div>
   </div>
 </div>
 
@@ -529,7 +532,7 @@
     <h2>Rooms &amp; spaces</h2>
     <div class="rooms">
       <article class="room">
-        <div class="ph" data-cap="Master bedroom"><img src="master-bedroom.jpg?v=20261214a" alt="Master bedroom with oversized bed and accent wall" loading="lazy" /></div>
+        <div class="ph ratio43" data-cap="Master bedroom"><img src="master-bedroom.jpg?v=20261218b" alt="Master bedroom with oversized bed and accent wall" loading="lazy" /></div>
         <div class="body"><h3>Master bedroom</h3>
         <p>A <strong>very comfortable</strong> 113&Prime; bed.</p></div>
       </article>
@@ -610,13 +613,12 @@
     <span>Check-out <b>11:00 AM</b></span>
   </div>
   <a class="call" href="tel:+18455378956">Call to book: 845-537-8956</a>
-  <p class="note"><a href="brochure.pdf?v=20261214a" style="color:#9fe6dd">Download the brochure (PDF)</a></p>
 </section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button id="lbClose" aria-label="Close">&times;</button>
   <button class="navbtn prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
-  <img id="lbImg" src="hero-front.jpg?v=20261214a" alt="" />
+  <img id="lbImg" src="hero-front.jpg?v=20261218b" alt="" />
   <p class="cap" id="lbCap"></p>
   <button class="navbtn next" id="lbNext" aria-label="Next photo">&#8250;</button>
 </div>
