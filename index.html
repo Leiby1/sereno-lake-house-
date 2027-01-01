@@ -545,6 +545,16 @@
   .msgbox .note{font-size:13px;color:var(--muted);min-height:1em;margin:0}
   .msgbox .note.err{color:#ff8a80}
   @media print{.msgfab,.msgbox,.promo-ov{display:none!important}}
+
+  /* ---- Bright hero: photo unshaded, title underneath ---- */
+  .hero{display:block;height:auto;min-height:0}
+  .hero::after{content:none}
+  .hero img.bg{position:static;display:block;width:100%;height:min(53.2vw,70vh);object-fit:cover;object-position:50% 45%;animation:none;transform:none!important}
+  .hero-inner{margin:0 auto;padding:16px 18px 20px}
+  .hero h1,.hero .tagline{text-shadow:none}
+  .hero .cue{display:none}
+  @media (max-width:700px){.hero img.bg{height:75vw;max-height:60vh}}
+  @media print{.hero{height:auto}.hero img.bg{height:260px;max-height:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVHG6P792Z"></script>
@@ -561,7 +571,7 @@ function track(n,p){try{gtag("event",n,p||{});}catch(e){}}
 <nav class="topbar" id="topbar" aria-label="Quick booking"><span>Sereno Lake House</span><a href="tel:+18455378956">Call to book</a></nav>
 
 <header class="hero">
-  <img class="bg" decoding="async" src="hero-front.jpg?v=20270101c" alt="Front of Sereno Lake House, a two-story vacation home with driveway and front chairs" fetchpriority="high" />
+  <img class="bg" decoding="async" src="hero-front.jpg?v=20270101d" alt="Front of Sereno Lake House, a two-story vacation home with driveway and front chairs" fetchpriority="high" />
   <div class="hero-inner">
     <h1>Sereno Lake House</h1>
     <p class="tagline">A spacious, fully equipped family retreat — prepared for every stay.</p>
@@ -689,7 +699,7 @@ function track(n,p){try{gtag("event",n,p||{});}catch(e){}}
   <button id="lbClose" aria-label="Close">&times;</button>
   <button class="navbtn prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
   <video id="lbVid" controls muted loop playsinline hidden></video>
-  <img id="lbImg" src="hero-front.jpg?v=20270101c" alt="" />
+  <img id="lbImg" src="hero-front.jpg?v=20270101d" alt="" />
   <p class="cap" id="lbCap"></p>
   <button class="navbtn next" id="lbNext" aria-label="Next photo">&#8250;</button>
 </div>
