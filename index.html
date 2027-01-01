@@ -546,15 +546,12 @@
   .msgbox .note.err{color:#ff8a80}
   @media print{.msgfab,.msgbox,.promo-ov{display:none!important}}
 
-  /* ---- Bright hero: photo unshaded, title underneath ---- */
-  .hero{display:block;height:auto;min-height:0}
-  .hero::after{content:none}
-  .hero img.bg{position:static;display:block;width:100%;height:min(53.2vw,70vh);object-fit:cover;object-position:50% 45%;animation:none;transform:none!important}
-  .hero-inner{margin:0 auto;padding:16px 18px 20px}
-  .hero h1,.hero .tagline{text-shadow:none}
+  /* ---- Bright hero: photo fills the top, fades only below the house ---- */
+  .hero{height:min(53.2vw,92vh);min-height:480px}
+  .hero::after{background:linear-gradient(180deg,rgba(2,29,27,0) 60%,rgba(2,29,27,.5) 74%,rgba(2,29,27,.8) 86%,rgba(2,29,27,.95))}
+  .hero img.bg{top:0;height:100%;object-position:50% 50%;animation:none;transform:none!important}
   .hero .cue{display:none}
-  @media (max-width:700px){.hero img.bg{height:75vw;max-height:60vh}}
-  @media print{.hero{height:auto}.hero img.bg{height:260px;max-height:none}}
+  @media print{.hero{height:260px;min-height:0}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVHG6P792Z"></script>
